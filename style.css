@@ -257,21 +257,37 @@ header.top nav a:hover {
 }
 
 .netra-note {
-  max-width: 660px;
-  margin: 24px auto 0;
-  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 16px 20px;
   border-radius: 14px;
-  background: var(--accent-tint);
-  font-size: 16px;
-  line-height: 1.55;
+  background: #292019;
+  color: #fffaf3;
+  line-height: 1.45;
 }
 
+.netra-note p { margin: 3px 0 0; font-size: 14px; color: #eaded1; }
+
 .netra-note a {
-  display: block;
-  margin-top: 4px;
+  margin-left: auto;
+  padding: 10px 15px;
+  white-space: nowrap;
+  border-radius: 9px;
+  background: #f5b66e;
+  color: #291b0d;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 14px;
+}
+
+.netra-note a:hover { color: #291b0d; background: #ffcd94; }
+.netra-note a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+@media (max-width: 680px) {
+  .netra-note { display: grid; grid-template-columns: auto 1fr; align-items: start; padding: 14px; gap: 12px; }
+  .netra-note img { width: 30px; height: 30px; }
+  .netra-note a { grid-column: 1 / -1; margin: 0; text-align: center; }
 }
 
 /* Framed App Windows & Screenshots */

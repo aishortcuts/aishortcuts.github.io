@@ -18,6 +18,8 @@ for (const [lang, rel] of Object.entries(PAGES)) {
 
   test(`${lang}: Netra link opens the localized feature demos and keeps free downloads`, () => {
     const page = lang === 'vi' ? 'vi' : '';
+    assert.match(html, /<main>\s*<aside class="netra-note">[\s\S]*?<\/aside>\s*<section class="hero">/);
+    assert.equal(html.split('https://netrasnap.com/').length - 1, 1);
     assert.ok(html.includes(`href="https://netrasnap.com/${page}?utm_source=aishortcuts_site#workflow"`));
     assert.match(html, /href="#download"/);
   });
