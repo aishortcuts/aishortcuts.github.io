@@ -256,6 +256,24 @@ header.top nav a:hover {
   line-height: 1.6;
 }
 
+.netra-note {
+  max-width: 660px;
+  margin: 24px auto 0;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--accent-tint);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.netra-note a {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Framed App Windows & Screenshots */
 .app-window, .demo figure, .shot figure, figure.shot {
   background: var(--card);

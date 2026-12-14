@@ -16,6 +16,12 @@ const REWRITER_HREF = /href="https:\/\/github\.com\/gemkids275\/AIShortcuts\/rel
 for (const [lang, rel] of Object.entries(PAGES)) {
   const html = read(rel);
 
+  test(`${lang}: Netra link opens the localized feature demos and keeps free downloads`, () => {
+    const page = lang === 'vi' ? 'vi' : '';
+    assert.ok(html.includes(`href="https://netrasnap.com/${page}?utm_source=aishortcuts_site#workflow"`));
+    assert.match(html, /href="#download"/);
+  });
+
   test(`${lang}: one hidden placeholder per key (AC-3, AC-6)`, () => {
     for (const key of KEYS) {
       const tags = html.match(new RegExp(`<[a-z]+[^>]*data-dl="${key}"[^>]*>`, 'g')) || [];
